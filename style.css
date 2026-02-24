@@ -1,0 +1,384 @@
+/* ============================================================
+   style.css — 원정대 매니저: 다크 판타지 텍스트 게임 테마
+   ============================================================ */
+
+:root {
+  --bg: #1a1a2e;
+  --bg2: #16213e;
+  --bg3: #0f3460;
+  --surface: #1e2a4a;
+  --surface2: #253256;
+  --border: #334;
+  --text: #e0e0e0;
+  --text-dim: #888;
+  --accent: #e94560;
+  --accent2: #0f9b8e;
+  --gold: #f5a623;
+  --success: #4caf50;
+  --danger: #e94560;
+  --info: #5090d3;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans KR', 'Malgun Gothic', monospace, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Header ---- */
+#game-header {
+  background: linear-gradient(135deg, var(--bg2), var(--bg3));
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--accent);
+  text-align: center;
+}
+
+#game-header h1 {
+  font-size: 18px;
+  color: var(--gold);
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.res-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.res-bar span {
+  background: var(--surface);
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.res-bar b {
+  color: var(--gold);
+}
+
+/* ---- Tabs ---- */
+.tab-nav {
+  display: flex;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px 6px;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 14px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  font-weight: bold;
+}
+
+.tab-btn:hover { color: var(--text); background: var(--surface); }
+.tab-btn.active { color: var(--gold); border-bottom-color: var(--accent); }
+
+/* ---- Tab Content ---- */
+.tab-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.tab-content { display: none; padding: 12px; }
+.tab-content.active { display: block; }
+
+/* ---- Sections ---- */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.section h3 {
+  color: var(--accent2);
+  font-size: 15px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+
+.section h4 {
+  color: var(--info);
+  font-size: 14px;
+  margin: 8px 0 4px;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface2);
+  transition: all 0.15s;
+  margin: 2px;
+}
+
+.btn:hover:not(:disabled) { filter: brightness(1.2); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-secondary { background: var(--bg3); border-color: var(--bg3); }
+.btn-danger { background: #7a2030; border-color: #7a2030; }
+.btn-disabled { background: #333; opacity: 0.5; }
+.btn-large { padding: 10px 24px; font-size: 15px; font-weight: bold; }
+
+.btn-sm {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--surface2);
+  transition: all 0.15s;
+}
+.btn-sm:hover { filter: brightness(1.2); }
+.btn-sm.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-sm.btn-danger { background: #7a2030; border-color: #7a2030; }
+
+.btn-group { display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* ---- Progress ---- */
+.progress-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.progress-text {
+  font-family: monospace;
+  color: var(--accent2);
+  letter-spacing: -1px;
+}
+
+/* ---- Tags ---- */
+.tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.tag-exp { background: var(--info); }
+.tag-build { background: var(--gold); color: #000; }
+.tag-injury { background: var(--danger); }
+.tag-forge { background: #9c27b0; }
+
+/* ---- Hero Card ---- */
+.hero-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.hero-card:hover { border-color: var(--accent2); }
+
+.hero-header { margin-bottom: 4px; }
+.hero-stats { font-size: 12px; color: var(--text-dim); font-family: monospace; }
+.hero-xp { font-size: 12px; color: var(--accent2); }
+.hero-equip { font-size: 12px; margin-top: 4px; }
+
+.equip-slot {
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.hero-select-btn {
+  text-align: left;
+  display: block;
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+/* ---- Facility Card ---- */
+.facility-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.build-option {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---- Equipment Card ---- */
+.equip-card {
+  background: var(--bg2);
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+.equip-row {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+/* ---- Forms ---- */
+select, input[type="text"], input[type="number"] {
+  background: var(--bg2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 13px;
+  margin: 2px;
+}
+
+select:focus, input:focus { outline: 1px solid var(--accent2); }
+
+.tier-select, .hero-select, .minion-input, .exp-preview, .craft-controls, .synth-select, .gift-form {
+  margin: 8px 0;
+}
+
+.minion-row { display: inline-block; margin-right: 12px; margin-bottom: 4px; }
+
+.code {
+  font-family: monospace;
+  font-size: 18px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  background: var(--bg2);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.gift-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+/* ---- Log Area ---- */
+.log-area {
+  background: var(--bg2);
+  border-top: 2px solid var(--border);
+  max-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+}
+
+.log-content {
+  overflow-y: auto;
+  padding: 4px 12px;
+  flex: 1;
+  max-height: 170px;
+}
+
+.log-line {
+  font-size: 12px;
+  padding: 2px 0;
+  border-bottom: 1px dotted #222;
+  font-family: monospace;
+}
+
+.log-time {
+  color: var(--text-dim);
+  margin-right: 6px;
+}
+
+/* ---- Modal ---- */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: var(--surface);
+  border: 2px solid var(--accent2);
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal h3 { color: var(--gold); margin-bottom: 8px; }
+
+.modal-close {
+  position: absolute;
+  top: 8px; right: 12px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ---- Utility ---- */
+.muted { color: var(--text-dim); }
+p { margin-bottom: 6px; }
+small { font-size: 12px; }
+b { color: var(--gold); }
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  body { font-size: 13px; }
+  #game-header h1 { font-size: 15px; }
+  .res-bar { font-size: 11px; gap: 4px 8px; }
+  .res-bar span { padding: 2px 6px; }
+  .tab-btn { font-size: 12px; padding: 8px 4px; }
+  .btn { font-size: 12px; padding: 5px 10px; }
+  .modal { padding: 14px; }
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }

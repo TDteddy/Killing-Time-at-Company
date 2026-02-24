@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>원정대 매니저: 텍스트 프론티어</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="game-header">
+    <h1>원정대 매니저: 텍스트 프론티어</h1>
+    <div id="res-bar" class="res-bar"></div>
+  </header>
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="base">기지</button>
+    <button class="tab-btn" data-tab="expedition">원정</button>
+    <button class="tab-btn" data-tab="heroes">영웅단</button>
+    <button class="tab-btn" data-tab="facilities">시설</button>
+    <button class="tab-btn" data-tab="gifts">선물</button>
+  </nav>
+
+  <main class="tab-container">
+    <div id="tab-base" class="tab-content active"></div>
+    <div id="tab-expedition" class="tab-content"></div>
+    <div id="tab-heroes" class="tab-content"></div>
+    <div id="tab-facilities" class="tab-content"></div>
+    <div id="tab-gifts" class="tab-content"></div>
+  </main>
+
+  <footer class="log-area">
+    <div class="log-header">
+      <span>활동 로그</span>
+      <button class="btn-sm" onclick="resetGame()">초기화</button>
+    </div>
+    <div id="log-content" class="log-content"></div>
+  </footer>
+
+  <div id="modal-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
