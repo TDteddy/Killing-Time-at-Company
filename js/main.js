@@ -1,43 +1,81 @@
 // ============================================================
-// main.js — 초기화 + 게임 루프
+// main.js — 초기화 + 인증 + 서버 폴링 게임 루프
 // ============================================================
 'use strict';
 
-(function() {
-  // 게임 초기화
-  G.init();
+const G = { state: null };
 
-  // 튜토리얼 (첫 실행)
-  if (!G.state.tutorialDone) {
-    addLog(G.state, '═══ 원정대 매니저: 텍스트 프론티어 ═══');
-    addLog(G.state, '환영합니다, 지휘관! 영웅을 모집하고 원정을 보내 토지를 확보하세요.');
-    addLog(G.state, '시작 지급: 보급품 120, 영혼석 1');
-    addLog(G.state, '먼저 [영웅단] 탭에서 영웅을 모집하세요!');
-    G.state.tutorialDone = true;
+(function () {
+  // ── 로그인/회원가입 화면 ──
+  function showAuth() {
+    document.getElementById('auth-screen').style.display = 'flex';
+    document.getElementById('game-screen').style.display = 'none';
+
+    document.getElementById('btn-login').onclick = async () => {
+      const u = document.getElementById('auth-username').value.trim();
+      const p = document.getElementById('auth-password').value;
+      if (!u || !p) { alert('아이디와 비밀번호를 입력하세요.'); return; }
+      try {
+        await API.login(u, p);
+        startGame();
+      } catch (e) { alert(e.message); }
+    };
+
+    document.getElementById('btn-register').onclick = async () => {
+      const u = document.getElementById('auth-username').value.trim();
+      const p = document.getElementById('auth-password').value;
+      if (!u || !p) { alert('아이디와 비밀번호를 입력하세요.'); return; }
+      if (u.length < 2) { alert('아이디는 2자 이상이어야 합니다.'); return; }
+      if (p.length < 4) { alert('비밀번호는 4자 이상이어야 합니다.'); return; }
+      try {
+        await API.register(u, p);
+        startGame();
+      } catch (e) { alert(e.message); }
+    };
+
+    // 엔터키
+    document.getElementById('auth-password').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('btn-login').click();
+    });
   }
 
-  // UI 초기화
-  UI.init();
+  // ── 게임 시작 ──
+  async function startGame() {
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('game-screen').style.display = 'flex';
 
-  // 메인 게임 루프 (1초마다)
-  setInterval(() => {
-    G.tick();
-    UI.update();
-  }, 1000);
-
-  // 초기 렌더링
-  UI.update();
-
-  // 페이지 이탈 시 저장
-  window.addEventListener('beforeunload', () => {
-    saveGame(G.state);
-  });
-
-  // 리셋 버튼
-  window.resetGame = function() {
-    if (confirm('정말로 모든 데이터를 초기화하시겠습니까? 이 작업은 되돌릴 수 없습니다.')) {
-      deleteSave();
-      location.reload();
+    // 초기 상태 로드
+    try {
+      const data = await API.getState();
+      G.state = data.state;
+      API.userCode = data.userCode;
+      API.username = data.username;
+    } catch (e) {
+      alert('게임 상태 로드 실패: ' + e.message);
+      API.clearAuth();
+      showAuth();
+      return;
     }
-  };
+
+    UI.init();
+    UI.update();
+
+    // 메인 폴링 루프 (2초마다 서버 상태 갱신)
+    setInterval(async () => {
+      try {
+        const data = await API.getState();
+        G.state = data.state;
+        UI.update();
+      } catch (e) {
+        // 네트워크 오류 시 무시 (다음 폴링에서 재시도)
+      }
+    }, 2000);
+  }
+
+  // ── 엔트리 포인트 ──
+  if (API.isLoggedIn()) {
+    startGame();
+  } else {
+    showAuth();
+  }
 })();
